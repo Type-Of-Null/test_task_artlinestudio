@@ -4,13 +4,18 @@ services:
     container_name: postgres
     restart: always
     environment:
-      POSTGRES_DB: postgres
-      POSTGRES_USER: odoo
-      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./db_data:/var/lib/postgresql/data
+    networks:
+      - odoo_network
 
   odoo:
     image: odoo:18
     restart: always
+    command: odoo --dev=all
     container_name: odoo
     depends_on:
       - db
@@ -19,6 +24,14 @@ services:
     volumes:
       - ./addons:/mnt/extra-addons/
     environment:
-      HOST: db
-      USER: odoo
-      PASSWORD: odoo
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${ODOO_DB_USER}
+      DB_PASSWORD: ${ODOO_DB_PASSWORD}
+    networks:
+      - odoo_network
+
+networks:
+  odoo_network:
+    name: odoo_network
+    driver: bridge
