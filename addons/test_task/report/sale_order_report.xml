@@ -1,0 +1,18 @@
+<odoo>
+    <template id="report_saleorder_document_inherit"
+              inherit_id="sale.report_saleorder_document">
+
+        <xpath expr="//table[contains(@class,'o_main_table') and .//th[@name='th_description']]" position="before">
+
+            <t t-if="doc.new_field">
+                <p><strong>New Field:</strong> <span t-esc="doc.new_field"/></p>
+            </t>
+
+            <t t-else="">
+                <p>Поле New Field пустое!!!</p>
+            </t>
+
+        </xpath>
+
+    </template>
+</odoo>
