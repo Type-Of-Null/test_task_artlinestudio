@@ -34,12 +34,8 @@ class SaleOrder(models.Model):
             total_value = f"{self.amount_total:.2f}"
             self.new_field = f"{date_value} + {total_value}"
 
-    @api.onchange("new_field")
-    def _onchange_new_field(self):
-        if self.new_field and len(self.new_field) > 30:
-            return {
-                "warning": {
-                    "title": "Ошибка ввода",
-                    "message": "Длина текста должна быть меньше 30 символов!",
-                }
-            }
+    @api.constrains("new_field")
+    def _check_new_field_length(self):
+        for rec in self:
+            if rec.new_field and len(rec.new_field) > 30:
+                raise UserError("Длина текста должна быть не больше 30 символов!")
