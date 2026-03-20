@@ -3,6 +3,7 @@ import string
 
 from odoo import api, fields, models  # type: ignore
 from odoo.tools.misc import format_date  # type: ignore
+from odoo.exceptions import UserError  # type: ignore
 
 
 class SaleOrder(models.Model):
@@ -30,5 +31,15 @@ class SaleOrder(models.Model):
                 self.date_order.date(),
                 lang_code=self.env.user.lang,
             )
-            total_valure = f"{self.amount_total:.2f}"
-            self.new_field = f"{date_value} + {total_valure}"
+            total_value = f"{self.amount_total:.2f}"
+            self.new_field = f"{date_value} + {total_value}"
+
+    @api.onchange("new_field")
+    def _onchange_new_field(self):
+        if self.new_field and len(self.new_field) > 30:
+            return {
+                "warning": {
+                    "title": "Ошибка ввода",
+                    "message": "Длина текста должна быть меньше 30 символов!",
+                }
+            }
