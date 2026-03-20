@@ -8,4 +8,5 @@
     "installable": True,
     "application": True,
     "category": "Sales",
+    "license": "LGPL-3",
 }
